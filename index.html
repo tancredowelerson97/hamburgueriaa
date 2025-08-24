@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hamburgueria Delícias - Menu Completo</title>
+    <!-- Inclui o Tailwind CSS para um estilo moderno e responsivo -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+    <!-- Ícones de redes sociais do Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            /* Fundo com a nova imagem, com sobreposição escura para legibilidade */
+            background-image: linear-gradient(rgba(0, 0, 0, 0.332), rgba(0, 0, 0, 0.54)), url('https://img.freepik.com/fotos-premium/hamburguer-vegetariano-com-batatas-fritas-e-bebida-na-mesa-de-madeira_151341-1.jpg');
+            background-size: cover;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            background-position: center;
+        }
+        .elegant-title {
+            font-family: 'Playfair Display', serif;
+        }
+        /* Estilização para a scrollbar (apenas para desktop) */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #d4d4d4; /* Cor suave para a trilha da scrollbar */
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #8b0000; /* Vermelho escuro para a scrollbar */
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #6a0000;
+        }
+        /* Animação de fade-in para os produtos */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in {
+            animation: fadeIn 0.8s ease-out;
+        }
+        /* Animação de "pop" para o carrinho */
+        @keyframes pop {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        .animate-pop {
+            animation: pop 0.3s ease-in-out;
+        }
+        /* Animação de pulsação para botões */
+        @keyframes pulse {
+            0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(139, 0, 0, 0.7); }
+            70% { transform: scale(1.02); box-shadow: 0 0 0 10px rgba(139, 0, 0, 0); }
+            100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(139, 0, 0, 0); }
+        }
+        .hover-pulse:hover {
+            animation: pulse 1s infinite;
+        }
+        /* Classes para o modal */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 100;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            justify-content: center;
+            align-items: center;
+        }
+        .modal-content {
+            background-color: #fefefe;
+            margin: auto;
+            padding: 24px;
+            border-radius: 1rem;
+            max-width: 90%;
+            width: 500px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            animation: fadeIn 0.3s ease-in-out;
+        }
+        .close-btn {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+        }
+        .close-btn:hover, .close-btn:focus {
+            color: black;
+            text-decoration: none;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Contêiner principal da aplicação -->
+    <div class="container mx-auto p-4 md:p-8">
+
+        <!-- Título principal, agora com fonte elegante -->
+        <header class="text-center my-8 md:my-12">
+            <h1 class="text-5xl md:text-6xl font-black text-red-500 elegant-title">HAMBURGUERIA DELÍCIAS</h1>
+            <p class="text-lg md:text-xl text-gray-200 mt-4">Sabores incríveis, feitos com paixão e ingredientes frescos.</p>
+        </header>
+        
+        <!-- Seção de Horário de Atendimento -->
+        <section class="bg-white/50 backdrop-blur-sm rounded-3xl shadow-2xl p-6 md:p-8 text-center my-8">
+            <h2 class="text-3xl font-bold text-gray-800 mb-4">Horário de Atendimento</h2>
+            <p class="text-black text-lg mb-2">Terça a Domingo</p>
+            <p class="text-red-700 font-bold text-2xl">18:00 - 23:00</p>
+            <p class="text-black mt-4">Fechado às Segundas-feiras</p>
+        </section>
+
+        <!-- Seção de Produto Especial do Dia -->
+        <section class="bg-red-700 rounded-3xl shadow-2xl p-6 md:p-8 text-center my-8 text-white">
+            <h2 class="text-3xl font-bold mb-4 elegant-title">Especial do Dia</h2>
+            <div class="flex flex-col md:flex-row items-center justify-center gap-6">
+                <img src="https://freecaloriechart.uk/wp-content/uploads/2019/04/Calories_in_Burger_King_Texas_BBQ_King.jpg" width="200px"  alt="Texas BBQ" class="w-full md:w-1/4 rounded-0x0 shadow-lg">
+                <div class="md:text-left text-center">
+                    <h3 class="text-4xl font-black mb-2 elegant-title">Texas BBQ</h3>
+                    <p class="text-lg mb-4">Hambúrguer de carne, queijo provolone, anéis de cebola e molho barbecue picante.</p>
+                    <span class="text-3xl font-bold">R$ 43,00</span>
+                    <p class="text-sm mt-2 italic">*Disponível apenas hoje.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Seção de Produtos e Carrinho -->
+        <main class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <!-- Coluna de produtos (cardápio) -->
+            <div id="menu-section" class="lg:col-span-2 bg-white rounded-3xl shadow-2xl p-6 md:p-8">
+                <h2 class="text-3xl font-bold text-gray-800 mb-6">Nosso Cardápio</h2>
+                
+                <!-- Botões de filtro/categorias -->
+                <div class="flex flex-wrap gap-2 mb-6">
+                    <button data-category="Todos" class="category-btn bg-red-700 text-white font-semibold py-2 px-4 rounded-full transition-all duration-300 transform hover:scale-105">
+                        Todos
+                    </button>
+                    <button data-category="Hambúrgueres" class="category-btn bg-gray-200 text-gray-800 font-semibold py-2 px-4 rounded-full transition-all duration-300 transform hover:scale-105 hover:bg-red-200">
+                        Hambúrgueres
+                    </button>
+                    <button data-category="Porções" class="category-btn bg-gray-200 text-gray-800 font-semibold py-2 px-4 rounded-full transition-all duration-300 transform hover:scale-105 hover:bg-red-200">
+                        Porções
+                    </button>
+                    <button data-category="Bebidas" class="category-btn bg-gray-200 text-gray-800 font-semibold py-2 px-4 rounded-full transition-all duration-300 transform hover:scale-105 hover:bg-red-200">
+                        Bebidas
+                    </button>
+                    <button data-category="Sobremesas" class="category-btn bg-gray-200 text-gray-800 font-semibold py-2 px-4 rounded-full transition-all duration-300 transform hover:scale-105 hover:bg-red-200">
+                        Sobremesas
+                    </button>
+                </div>
+                
+                <!-- Itens do cardápio serão renderizados aqui pelo JavaScript -->
+                <div id="products-container" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-2 gap-6"></div>
+            </div>
+
+            <!-- Coluna do carrinho de compras -->
+            <aside id="cart-section" class="lg:col-span-1 bg-white rounded-3xl shadow-2xl p-6 md:p-8 sticky top-4 h-fit border-2 border-gray-100">
+                <h2 class="text-3xl font-bold text-gray-800 mb-6 flex items-center justify-between">
+                    <span>Seu Carrinho</span>
+                    <span id="cart-item-count" class="bg-red-700 text-white text-sm font-bold rounded-full px-3 py-1 hidden transform transition-all duration-300"></span>
+                </h2>
+                <div id="cart-items-container" class="space-y-4 max-h-[500px] overflow-y-auto">
+                    <!-- Itens do carrinho serão renderizados aqui pelo JavaScript -->
+                    <p id="empty-cart-message" class="text-gray-500 text-center py-8">Seu carrinho está vazio.</p>
+                </div>
+
+                <!-- Seção de pontos de fidelidade -->
+                <div class="mt-8 pt-4 border-t border-gray-200">
+                    <div class="flex justify-between items-center text-lg font-semibold text-gray-800">
+                        <span>Seus Pontos:</span>
+                        <span id="loyalty-points" class="text-red-600">0</span>
+                    </div>
+                </div>
+
+                <!-- Seção de formas de pagamento -->
+                <div class="mt-4 pt-4 border-t border-gray-200">
+                    <h3 class="text-lg font-semibold text-gray-800 mb-4">Forma de Pagamento</h3>
+                    <div class="space-y-3">
+                        <label class="flex items-center space-x-3">
+                            <input type="radio" name="payment-method" value="PIX" checked class="form-radio text-red-700">
+                            <span class="text-gray-700">PIX</span>
+                        </label>
+                        <label class="flex items-center space-x-3">
+                            <input type="radio" name="payment-method" value="Cartão de Crédito/Débito" class="form-radio text-red-700">
+                            <span class="text-gray-700">Cartão de Crédito/Débito</span>
+                        </label>
+                        <label class="flex items-center space-x-3">
+                            <input type="radio" name="payment-method" value="Dinheiro" class="form-radio text-red-700">
+                            <span class="text-gray-700">Dinheiro</span>
+                        </label>
+                        <label class="flex items-center space-x-3">
+                            <input type="radio" name="payment-method" value="Retirada no Local" class="form-radio text-red-700">
+                            <span class="text-gray-700">Retirada no Local</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Resumo do carrinho e total -->
+                <div id="cart-summary" class="mt-8 pt-4 border-t border-gray-200">
+                    <div class="flex justify-between items-center text-xl font-semibold text-gray-800">
+                        <span>Total:</span>
+                        <span id="cart-total">R$ 0,00</span>
+                    </div>
+                </div>
+
+                <!-- Botão para finalizar o pedido -->
+                <button id="checkout-button" class="w-full mt-6 bg-red-700 hover:bg-red-800 text-white font-bold py-3 px-6 rounded-lg shadow-md transition-all duration-300 transform hover:scale-105 disabled:opacity-50" disabled>
+                    Finalizar Pedido
+                </button>
+            </aside>
+        </main>
+    </div>
+
+    <!-- Seção Sobre Nós -->
+    <section id="about-us-section" class="container mx-auto px-4 md:px-8 my-12 text-center bg-white/50 backdrop-blur-sm rounded-3xl shadow-2xl p-6 md:p-8">
+        <h2 class="text-4xl font-black text-gray-800 mb-6 elegant-title">Nossa História</h2>
+        <p class="text-gray-700 max-w-3xl mx-auto leading-relaxed">
+            Fundada em 2024, a Hamburgueria Delícias nasceu de um sonho de trazer uma experiência gastronômica única para a cidade. Começamos com uma pequena cozinha e uma paixão gigantesca por hambúrgueres artesanais. Nosso segredo? Ingredientes frescos e locais, carnes selecionadas e o cuidado em cada detalhe. Mais do que hambúrgueres, criamos momentos de sabor e alegria. Venha fazer parte da nossa história!
+        </p>
+    </section>
+
+    <!-- Nova seção unificada "Venha nos Visitar!" -->
+    <section class="container mx-auto px-4 md:px-8 my-12 text-center">
+        <h2 class="text-4xl font-black text-white mb-6 elegant-title">Venha nos Visitar!</h2>
+        <p class="text-gray-300 mb-6">Estamos te esperando para uma experiência inesquecível. Nosso endereço é:</p>
+        <p class="text-white text-lg font-semibold mb-6">Rua Exemplo, 123, Bairro Centro, Florianópolis, SC</p>
+        <div class="bg-white rounded-3xl shadow-2xl overflow-hidden p-2 mb-12">
+            <!-- Mapa do Google Maps embutido -->
+            <iframe
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3536.918737380061!2d-48.5471618!3d-27.5937213!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x952737f174066037%3A0xf69c5e31e5055b8a!2sRua%20Exemplo%2C%20123%20-%20Centro%2C%20Florian%C3%B3polis%20-%20SC%2C%2088015-000%2C%20Brasil!5e0!3m2!1spt-BR!2sus!4v1699318182246!5m2!1spt-BR!2sus"
+                width="100%"
+                height="350"
+                style="border:0;"
+                allowfullscreen=""
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+                class="rounded-2xl"
+            ></iframe>
+        </div>
+
+        <h3 class="text-3xl font-black text-white mb-8 elegant-title">Conheça Nossos Espaços</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <!-- Espaço Kids -->
+            <div class="bg-white rounded-2xl shadow-lg overflow-hidden transform transition-transform duration-300 hover:scale-105">
+                <img src="https://monterre.com.br/app/uploads/2017/12/MG_6689_BX.jpg" alt="Espaço Kids da hamburgueria" class="w-full h-48 object-cover">
+                <p class="p-4 text-gray-700 font-medium">Espaço Kids</p>
+            </div>
+            <!-- Ambiente de Mesas -->
+            <div class="bg-white rounded-2xl shadow-lg overflow-hidden transform transition-transform duration-300 hover:scale-105">
+                <img src="https://blog.zanottirefrigeracao.com.br/wp-content/uploads/2018/04/hamburgueria-5-1024x675.jpg" alt="Ambiente de mesas e cadeiras" class="w-full h-48 object-cover">
+                <p class="p-4 text-gray-700 font-medium">Ambiente Principal</p>
+            </div>
+            <!-- Espaço Pet-friendly -->
+            <div class="bg-white rounded-2xl shadow-lg overflow-hidden transform transition-transform duration-300 hover:scale-105">
+                <img src="https://sitecao.com/wp-content/uploads/2018/03/%C3%ADndice.jpg" alt="Área pet-friendly" class="w-full h-48 object-cover">
+                <p class="p-4 text-gray-700 font-medium">Espaço Pet-friendly</p>
+            </div>
+            <!-- Outro ângulo do ambiente -->
+            <div class="bg-white rounded-2xl shadow-lg overflow-hidden transform transition-transform duration-300 hover:scale-105">
+                <img src="https://blog.zanottirefrigeracao.com.br/wp-content/uploads/2018/04/hamburgueria-2.jpg" alt="Outro ângulo do ambiente interno" class="w-full h-48 object-cover">
+                <p class="p-4 text-gray-700 font-medium">Espaço Interno</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção de Avaliações (Placeholder) -->
+    <section class="container mx-auto px-4 md:px-8 my-12 text-center bg-white/50 backdrop-blur-sm rounded-3xl shadow-2xl p-6 md:p-8">
+        <h2 class="text-4xl font-black text-gray-800 mb-6 elegant-title">O que dizem os clientes</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <!-- Avaliação 1 -->
+            <div class="bg-white rounded-xl shadow-lg p-6">
+                <div class="text-yellow-400 text-xl mb-2">★★★★★</div>
+                <p class="text-gray-700 italic mb-4">"O melhor hambúrguer que já comi! O Duplo Cheddar é simplesmente perfeito. Atendimento nota 10!"</p>
+                <p class="text-gray-600 font-semibold">- João S.</p>
+            </div>
+            <!-- Avaliação 2 -->
+            <div class="bg-white rounded-xl shadow-lg p-6">
+                <div class="text-yellow-400 text-xl mb-2">★★★★★</div>
+                <p class="text-gray-700 italic mb-4">"Ambiente muito aconchegante e o Milkshake de Chocolate é um show à parte. Volto sempre!"</p>
+                <p class="text-gray-600 font-semibold">- Maria L.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção para o modal de personalização de produto -->
+    <div id="product-modal" class="modal">
+        <div class="modal-content text-center">
+            <span id="close-product-modal" class="close-btn">&times;</span>
+            <h3 id="modal-product-name" class="text-2xl font-bold text-gray-800 mb-4"></h3>
+            
+            <!-- Opções de personalização -->
+            <div id="customization-options" class="space-y-4 text-left">
+                <!-- Ponto da carne -->
+                <div>
+                    <h4 class="font-semibold text-gray-700 mb-2">Ponto da Carne:</h4>
+                    <div class="flex flex-wrap gap-2">
+                        <label class="flex items-center space-x-2">
+                            <input type="radio" name="ponto" value="Mal Passado" checked class="form-radio text-red-600">
+                            <span>Mal Passado</span>
+                        </label>
+                        <label class="flex items-center space-x-2">
+                            <input type="radio" name="ponto" value="Ao Ponto" class="form-radio text-red-600">
+                            <span>Ao Ponto</span>
+                        </label>
+                        <label class="flex items-center space-x-2">
+                            <input type="radio" name="ponto" value="Bem Passado" class="form-radio text-red-600">
+                            <span>Bem Passado</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Adicionais (Extras) -->
+                <div>
+                    <h4 class="font-semibold text-gray-700 mb-2">Adicionais (R$ 5,00 cada):</h4>
+                    <div class="flex flex-wrap gap-2">
+                        <label class="flex items-center space-x-2">
+                            <input type="checkbox" name="adicional" value="Bacon Extra" data-price="5.00" class="form-checkbox text-red-600 rounded">
+                            <span>Bacon Extra</span>
+                        </label>
+                        <label class="flex items-center space-x-2">
+                            <input type="checkbox" name="adicional" value="Cheddar Duplo" data-price="5.00" class="form-checkbox text-red-600 rounded">
+                            <span>Cheddar Duplo</span>
+                        </label>
+                        <label class="flex items-center space-x-2">
+                            <input type="checkbox" name="adicional" value="Anéis de Cebola" data-price="5.00" class="form-checkbox text-red-600 rounded">
+                            <span>Anéis de Cebola</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-6">
+                <p class="text-xl font-bold text-gray-800">Preço Total: <span id="modal-total-price"></span></p>
+                <button id="add-to-cart-customized-btn" class="w-full mt-4 bg-red-700 hover:bg-red-800 text-white font-bold py-2 px-4 rounded-lg transition-all duration-300">
+                    Adicionar ao Carrinho
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Seção para o modal de mensagem -->
+    <div id="message-modal" class="modal">
+        <div class="modal-content text-center">
+            <h3 class="text-2xl font-bold text-green-600 mb-4">Pedido Enviado!</h3>
+            <p id="modal-message" class="text-gray-700 mb-6 whitespace-pre-line"></p>
+            <button id="close-modal-button" class="bg-red-700 hover:bg-red-800 text-white font-bold py-2 px-4 rounded-lg transition-all duration-300">
+                Fechar
+            </button>
+        </div>
+    </div>
+
+    <!-- Seção de Newsletter -->
+    <section class="container mx-auto px-4 md:px-8 my-12 text-center bg-white/50 backdrop-blur-sm rounded-3xl shadow-2xl p-6 md:p-8">
+        <h2 class="text-4xl font-black text-gray-800 mb-4 elegant-title">Receba Nossas Novidades</h2>
+        <p class="text-gray-700 mb-6">Inscreva-se na nossa newsletter e não perca promoções exclusivas e lançamentos!</p>
+        <form class="max-w-md mx-auto flex flex-col sm:flex-row gap-4">
+            <input type="email" placeholder="Seu e-mail" class="flex-grow p-3 rounded-lg border-2 border-gray-300 focus:outline-none focus:border-red-500 transition-colors duration-300">
+            <button type="submit" class="bg-red-700 hover:bg-red-800 text-white font-bold py-3 px-6 rounded-lg shadow-md transition-all duration-300 transform hover:scale-105">
+                Inscrever
+            </button>
+        </form>
+    </section>
+
+    <!-- Rodapé com redes sociais -->
+    <footer class="bg-gray-900 text-white py-8 mt-12">
+        <div class="container mx-auto px-4 md:px-8 flex flex-col items-center text-center">
+            <h3 class="text-2xl font-bold elegant-title mb-4">Conecte-se Conosco</h3>
+            <div class="flex space-x-6 mb-4">
+                <!-- Instagram -->
+                <a href="https://www.instagram.com/seuperfil" target="_blank" class="text-gray-300 hover:text-red-500 transition-colors duration-300">
+                    <i class="fab fa-instagram fa-2x"></i>
+                
+                </a>
+                <!-- WhatsApp -->
+                <a href="https://wa.me/5548999999999" target="_blank" class="text-gray-300 hover:text-red-500 transition-colors duration-300">
+                    <i class="fab fa-whatsapp fa-2x"></i>
+                </a>
+            </div>
+            <p class="text-gray-500 text-sm">© 2024 Hamburgueria Delícias. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Dados dos produtos, agora com categorias e imagens mais elegantes
+        const products = [
+            // Hambúrgueres (Total de 10)
+            { id: 1, name: "Clássico Supreme", description: "Hambúrguer de carne, queijo cheddar, alface, tomate, cebola roxa e molho especial.", price: 35.00, image: "https://www.plasutil.com.br/wp-content/uploads/2022/04/Hamburguer.jpg", category: "Hambúrgueres", customizable: true },
+            { id: 2, name: "Mega Bacon", description: "Carne de costela, queijo prato, bacon crocante, cebola caramelizada e maionese de bacon.", price: 40.00, image: "https://img.freepik.com/fotos-premium/um-hamburguer-grande-com-bacon-cebola-e-queijo_391229-5561.jpg?w=360", category: "Hambúrgueres", customizable: true },
+            { id: 3, name: "Vegetariano Fresh", description: "Hambúrguer de grão de bico, queijo branco, alface, tomate e molho pesto.", price: 38.00, image: "https://guiadacozinha.com.br/wp-content/uploads/2020/03/hamburguer-de-quinoa-vegetariano.jpg", category: "Hambúrgueres", customizable: false },
+            { id: 4, name: "Duplo Cheddar", description: "Dois hambúrgueres de carne, queijo cheddar derretido, picles e cebola picada.", price: 45.00, image: "https://s3-sa-east-1.amazonaws.com/deliveryon-uploads/products/centralburguer/74_66de254ea5b6b.jpg", category: "Hambúrgueres", customizable: true },
+            { id: 12, name: "Havaiano", description: "Hambúrguer de carne, queijo suíço, presunto, abacaxi grelhado e molho agridoce.", price: 42.00, image: "https://www.minhareceita.com.br/app/uploads/2025/05/R0525-SL-hamburguer-havaiano-1200x675-1.webp", category: "Hambúrgueres", customizable: true },
+            { id: 13, name: "Cogumelo & Gorgonzola", description: "Hambúrguer de carne, queijo gorgonzola, cogumelos salteados e rúcula.", price: 47.00, image: "https://i.pinimg.com/736x/41/45/38/4145383206f8b2cca1dacd9ec4c3b08a.jpg", category: "Hambúrgueres", customizable: true },
+            { id: 14, name: "Texas BBQ", description: "Hambúrguer de carne, queijo provolone, anéis de cebola e molho barbecue picante.", price: 43.00, image: "https://freecaloriechart.uk/wp-content/uploads/2019/04/Calories_in_Burger_King_Texas_BBQ_King.jpg", category: "Hambúrgueres", customizable: true },
+            { id: 15, name: "Frango Crispy", description: "Filé de frango empanado e crocante, alface, tomate e maionese de alho.", price: 37.00, image: "https://www.minhareceita.com.br/app/uploads/2021/01/shutterstock_574607542-scaled.jpg", category: "Hambúrgueres", customizable: false },
+            { id: 16, name: "Pesto e Tomate Seco", description: "Hambúrguer de carne, mussarela de búfala, tomate seco e molho pesto.", price: 41.00, image: "https://www.minhareceita.com.br/app/uploads/2025/05/R0525-SL-hamburguer-com-mucarela-de-bufala-tomate-seco-e-pesto-1200x675-1.webp", category: "Hambúrgueres", customizable: true },
+            { id: 17, name: "Picante Mexicano", description: "Hambúrguer de carne, queijo pepper jack, jalapeño, guacamole e molho sriracha.", price: 44.00, image: "https://saboreiaavida.nestle.pt/sites/default/files/styles/receita_card_620x560/public/2021-09/SPICY-TARIAN_1.png?h=fd38a500&itok=mJGY-460", category: "Hambúrgueres", customizable: true },
+            
+            // Porções (Total de 6)
+            { id: 5, name: "Batata Frita", description: "Nossa batata especial, sequinha por fora e macia por dentro.", price: 15.00, image: "https://static.itdg.com.br/images/640-440/150ba2d5d2874bed8561dd8edbdc1323/164773-original.jpg", category: "Porções", customizable: false },
+            { id: 6, name: "Anéis de Cebola", description: "Anéis crocantes de cebola, servidos com molho da casa.", price: 18.00, image: "https://img.cybercook.com.br/publicidades/receitas-aneis-de-cebola.jpeg", category: "Porções", customizable: false },
+            { id: 7, name: "Mini Pasteizinhos", description: "Porção de 10 unidades de mini pasteizinhos de queijo.", price: 25.00, image: "https://compactaprint.com.br/wp-content/uploads/2024/01/Mini-Pastel-de-Queijo.jpg", category: "Porções", customizable: false },
+            { id: 18, name: "Chicken Wings", description: "Asas de frango crocantes com molho de pimenta suave.", price: 30.00, image: "https://www.allrecipes.com/thmb/8SI7kuVs0lOwi7PiDvdou4Uzqe8=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc()/241152-fried-chicken-wings-ddmfs-hero-3x4-1260-d37ffaac793c4db7a4ced4ab24a5d2ee.jpg", category: "Porções", customizable: false },
+            
+            // Bebidas (Total de 6)
+            { id: 8, name: "Refrigerante Lata", description: "Coca-Cola, Guaraná, Soda ou Fanta Laranja.", price: 8.00, image: "https://cdn.neemo.com.br/uploads/item/photo/3068/Sem_t_tulo.jpg", category: "Bebidas", customizable: false },
+            { id: 9, name: "Suco Natural", description: "Sabores: Laranja, Limão ou Maracujá.", price: 12.00, image: "https://img.cdndsgni.com/preview/11828425.jpg", category: "Bebidas", customizable: false },
+            { id: 20, name: "Água com Gás", description: "Água mineral com gás.", price: 6.00, image: "https://www.institucional.europa.com.br/blog/wp-content/uploads/2020/07/IMG_1822.jpg", category: "Bebidas", customizable: false },
+            { id: 21, name: "Chá Gelado", description: "Chá de pêssego ou limão.", price: 10.00, image: "https://gastronomiacarioca.zonasul.com.br/wp-content/uploads/2021/02/mate_zona_sul_fernando_mafra.jpg", category: "Bebidas", customizable: false },
+            { id: 22, name: "Cerveja Artesanal", description: "Variedade de cervejas artesanais locais.", price: 25.00, image: "https://www.homemcerveja.com.br/wp-content/uploads/2016/09/box_madalena_-_10_garrafas_02_copos_exclusivos-777x437.jpg", category: "Bebidas", customizable: false },
+            { id: 27, name: "Limonada Refrescante", description: "Limonada natural, feita na hora, com raspas de limão e hortelã.", price: 10.00, image: "https://guiadacozinha.com.br/wp-content/uploads/2014/01/limonada-refrescante-768x619.jpg", category: "Bebidas", customizable: false },
+
+            // Sobremesas (Total de 6)
+            { id: 10, name: "Brownie com Sorvete", description: "Brownie de chocolate quentinho servido com uma bola de sorvete de creme.", price: 20.00, image: "https://recipesblob.oetker.com.br/assets/677216088b6540a0b110ca1d74479af6/964x526/brownie-com-sorvete.jpg", category: "Sobremesas", customizable: false },
+            { id: 11, name: "Milkshake de Chocolate", description: "Milkshake cremoso de chocolate belga, decorado com chantilly.", price: 22.00, image: "https://blog.biglar.com.br/wp-content/uploads/2022/08/iStock-1308045723.jpeg", category: "Sobremesas", customizable: false },
+            { id: 23, name: "Pudim de Leite", description: "Pudim de leite condensado tradicional, com calda de caramelo.", price: 18.00, image: "https://cozinhaglobo.com.br/wp-content/uploads/2023/07/pudim-de-leite-1024x682.jpg", category: "Sobremesas", customizable: false },
+            { id: 24, name: "Mousse de Maracujá", description: "Mousse leve e refrescante de maracujá, com sementes e calda.", price: 15.00, image: "https://static.itdg.com.br/images/640-440/8231acb174ba2e6a4b4a61145e48eea7/249008-shutterstock-1907121220.jpg", category: "Sobremesas", customizable: false },
+            { id: 25, name: "Cheesecake de Frutas Vermelhas", description: "Cheesecake cremoso com cobertura de frutas vermelhas.", price: 25.00, image: "https://togocongelados.com.br/wp-content/uploads/2022/05/Cheesecake-de-Frutas-Vermelhas.jpg", category: "Sobremesas", customizable: false },
+            { id: 28, name: "Torta de Maçã com Canela", description: "Fatia de torta de maçã quentinha, com especiarias e uma leve camada de canela.", price: 20.00, image: "https://s2-receitas.glbimg.com/jdODLCMdpX8D3hBJCYWVO8yX1ZA=/0x0:1080x608/924x0/smart/filters:strip_icc()/i.s3.glbimg.com/v1/AUTH_e84042ef78cb4708aeebdf1c68c6cbd6/internal_photos/bs/2022/8/l/esGMelSAAHmZYtUo2t4w/capa-materia-gshow-2022-01-04t105801.417.png", category: "Sobremesas", customizable: false }
+        ];
+
+        // Variável para armazenar os itens do carrinho e a categoria atual
+        let cart = [];
+        let currentCategory = "Todos";
+        let currentCustomizableProduct = null;
+
+        // Referências aos elementos HTML
+        const menuSection = document.getElementById('menu-section');
+        const productsContainer = document.getElementById('products-container');
+        const cartItemsContainer = document.getElementById('cart-items-container');
+        const cartTotalSpan = document.getElementById('cart-total');
+        const checkoutButton = document.getElementById('checkout-button');
+        const emptyCartMessage = document.getElementById('empty-cart-message');
+        const cartItemCount = document.getElementById('cart-item-count');
+        const loyaltyPointsSpan = document.getElementById('loyalty-points');
+        const messageModal = document.getElementById('message-modal');
+        const modalMessage = document.getElementById('modal-message');
+        const closeModalButton = document.getElementById('close-modal-button');
+        const categoryBtns = document.querySelectorAll('.category-btn');
+
+        // Modal de personalização
+        const productModal = document.getElementById('product-modal');
+        const modalProductName = document.getElementById('modal-product-name');
+        const modalTotalPrice = document.getElementById('modal-total-price');
+        const customizationOptions = document.getElementById('customization-options');
+        const addToCartCustomizedBtn = document.getElementById('add-to-cart-customized-btn');
+        const closeProductModalBtn = document.getElementById('close-product-modal');
+
+        // Função para renderizar os produtos na tela, agrupados por categoria
+        function renderProducts(category) {
+            productsContainer.innerHTML = ''; // Limpa o contêiner de produtos
+            const filteredProducts = category === "Todos" ? products : products.filter(p => p.category === category);
+            
+            if (filteredProducts.length > 0) {
+                filteredProducts.forEach((product, index) => {
+                    const productCard = document.createElement('div');
+                    // Adiciona classes para um visual mais profissional e animações
+                    productCard.className = "bg-gray-50 rounded-xl shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-300 overflow-hidden flex flex-col p-4 text-center animate-fade-in";
+                    productCard.style.animationDelay = `${index * 0.1}s`; // Animação de entrada escalonada
+                    productCard.innerHTML = `
+                        <img src="${product.image}" alt="${product.name}" class="w-full h-40 object-cover rounded-xl mb-4 shadow-sm">
+                        <h3 class="text-xl font-semibold text-gray-800">${product.name}</h3>
+                        <p class="text-sm text-gray-500 my-2">${product.description}</p>
+                        <p class="text-2xl font-bold text-red-600 mt-auto">R$ ${product.price.toFixed(2).replace('.', ',')}</p>
+                        <button data-id="${product.id}" class="add-to-cart-btn mt-4 w-full bg-red-600 hover:bg-red-700 text-white font-bold py-2 rounded-lg shadow-md transition-all duration-300 hover-pulse">
+                            ${product.customizable ? 'Personalizar & Adicionar' : 'Adicionar'}
+                        </button>
+                    `;
+                    productsContainer.appendChild(productCard);
+                });
+            } else {
+                productsContainer.innerHTML = '<p class="col-span-full text-center text-gray-500 py-8">Nenhum produto encontrado nesta categoria.</p>';
+            }
+
+            // Adiciona event listeners aos botões "Adicionar ao Carrinho"
+            document.querySelectorAll('.add-to-cart-btn').forEach(button => {
+                button.addEventListener('click', handleAddToCartClick);
+            });
+        }
+        
+        // Event listeners para os botões de categoria
+        categoryBtns.forEach(button => {
+            button.addEventListener('click', () => {
+                const category = button.dataset.category;
+                currentCategory = category;
+                
+                // Remove a classe de destaque de todos e adiciona no botão clicado
+                categoryBtns.forEach(btn => {
+                    btn.classList.remove('bg-red-700', 'text-white', 'hover:bg-red-200');
+                    btn.classList.add('bg-gray-200', 'text-gray-800', 'hover:bg-red-200');
+                });
+                button.classList.remove('bg-gray-200', 'text-gray-800', 'hover:bg-red-200');
+                button.classList.add('bg-red-700', 'text-white');
+                
+                renderProducts(category);
+            });
+        });
+
+        // Função para tratar o clique no botão "Adicionar ao Carrinho"
+        function handleAddToCartClick(event) {
+            const productId = parseInt(event.target.dataset.id);
+            const productToAdd = products.find(p => p.id === productId);
+
+            if (productToAdd.customizable) {
+                // Abre o modal de personalização se o produto for customizável
+                openProductModal(productToAdd);
+            } else {
+                // Adiciona o produto diretamente ao carrinho se não for customizável
+                addToCart(productToAdd);
+            }
+        }
+        
+        // Função para abrir o modal de personalização
+        function openProductModal(product) {
+            currentCustomizableProduct = product;
+            modalProductName.textContent = product.name;
+            updateModalTotalPrice(); // Inicializa o preço do modal
+            productModal.style.display = 'flex';
+        }
+
+        // Função para fechar o modal de personalização
+        closeProductModalBtn.addEventListener('click', () => {
+            productModal.style.display = 'none';
+        });
+
+        // Event listener para o botão de adicionar no modal de personalização
+        addToCartCustomizedBtn.addEventListener('click', () => {
+            if (currentCustomizableProduct) {
+                const ponto = document.querySelector('input[name="ponto"]:checked')?.value || '';
+                const adicionais = Array.from(document.querySelectorAll('input[name="adicional"]:checked')).map(cb => cb.value);
+
+                const basePrice = currentCustomizableProduct.price;
+                const extrasPrice = adicionais.length * 5.00;
+                const finalPrice = basePrice + extrasPrice;
+                
+                // Cria um nome detalhado para o item customizado
+                let customName = currentCustomizableProduct.name;
+                const customDescription = [];
+                if (ponto) {
+                    customDescription.push(ponto);
+                }
+                if (adicionais.length > 0) {
+                    customDescription.push(adicionais.join(', '));
+                }
+                if (customDescription.length > 0) {
+                    customName += ` (${customDescription.join(', ')})`;
+                }
+                
+                const customizedProduct = {
+                    ...currentCustomizableProduct,
+                    name: customName,
+                    price: finalPrice,
+                    originalId: currentCustomizableProduct.id // Mantém a referência ao ID original
+                };
+                
+                addToCart(customizedProduct);
+                productModal.style.display = 'none'; // Fecha o modal
+            }
+        });
+
+        // Atualiza o preço total no modal de personalização
+        customizationOptions.addEventListener('change', () => {
+            updateModalTotalPrice();
+        });
+
+        function updateModalTotalPrice() {
+            let total = currentCustomizableProduct ? currentCustomizableProduct.price : 0;
+            const adicionais = document.querySelectorAll('input[name="adicional"]:checked');
+            adicionais.forEach(ad => {
+                total += parseFloat(ad.dataset.price);
+            });
+            modalTotalPrice.textContent = `R$ ${total.toFixed(2).replace('.', ',')}`;
+        }
+        
+        // Função para adicionar um produto ao carrinho
+        function addToCart(product) {
+            // Verifica se o item já existe no carrinho (sem personalização)
+            const existingCartItem = cart.find(item => item.id === product.id && !item.originalId);
+
+            if (existingCartItem && !product.originalId) {
+                existingCartItem.quantity++;
+            } else {
+                // Para itens customizados, sempre adiciona um novo item
+                cart.push({ ...product, quantity: 1, uniqueId: Date.now() });
+            }
+
+            renderCart(); // Atualiza a exibição do carrinho
+        }
+
+        // Função para remover um produto do carrinho
+        function removeFromCart(event) {
+            const uniqueId = parseInt(event.target.closest('button').dataset.id);
+            const cartItemIndex = cart.findIndex(item => item.uniqueId === uniqueId);
+            if (cartItemIndex > -1) {
+                cart.splice(cartItemIndex, 1); // Remove o item do array
+            }
+            renderCart(); // Atualiza a exibição do carrinho
+        }
+
+        // Função para atualizar a quantidade de um item no carrinho
+        function updateQuantity(event) {
+            const uniqueId = parseInt(event.target.dataset.id);
+            const newQuantity = parseInt(event.target.value);
+            const cartItem = cart.find(item => item.uniqueId === uniqueId);
+            if (cartItem) {
+                if (newQuantity > 0) {
+                    cartItem.quantity = newQuantity;
+                } else {
+                    const cartItemIndex = cart.findIndex(item => item.uniqueId === uniqueId);
+                    cart.splice(cartItemIndex, 1);
+                }
+            }
+            renderCart(); // Atualiza a exibição do carrinho
+        }
+
+        // Função para renderizar o carrinho de compras
+        function renderCart() {
+            cartItemsContainer.innerHTML = ''; // Limpa o contêiner do carrinho
+            let total = 0;
+            let loyaltyPoints = 0;
+
+            if (cart.length === 0) {
+                emptyCartMessage.classList.remove('hidden');
+                cartItemCount.classList.add('hidden');
+                checkoutButton.disabled = true;
+            } else {
+                emptyCartMessage.classList.add('hidden');
+                cartItemCount.classList.remove('hidden');
+                cartItemCount.textContent = cart.reduce((sum, item) => sum + item.quantity, 0);
+                checkoutButton.disabled = false;
+
+                cart.forEach(item => {
+                    const itemTotal = item.price * item.quantity;
+                    total += itemTotal;
+                    const cartItem = document.createElement('div');
+                    cartItem.className = "flex items-center space-x-4 p-2 bg-gray-50 rounded-xl shadow-sm animate-fade-in";
+                    cartItem.innerHTML = `
+                        <img src="${item.image}" alt="${item.name}" class="w-16 h-16 rounded-lg object-cover">
+                        <div class="flex-grow">
+                            <h4 class="font-semibold text-gray-800">${item.name}</h4>
+                            <p class="text-gray-600">R$ ${item.price.toFixed(2).replace('.', ',')}</p>
+                        </div>
+                        <div class="flex items-center space-x-2">
+                             <input type="number" min="1" value="${item.quantity}" data-id="${item.uniqueId}" class="quantity-input w-16 text-center border rounded-lg p-1">
+                            <button data-id="${item.uniqueId}" class="remove-from-cart-btn text-red-600 hover:text-red-800 transition-colors duration-200">
+                                <!-- Ícone SVG para lixeira -->
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 0 00-1 1v3M4 7h16" />
+                                </svg>
+                            </button>
+                        </div>
+                    `;
+                    cartItemsContainer.appendChild(cartItem);
+                });
+
+                // Calcula pontos de fidelidade (1 ponto para cada R$10)
+                loyaltyPoints = Math.floor(total / 10);
+                loyaltyPointsSpan.textContent = loyaltyPoints;
+
+                // Adiciona event listeners aos botões e inputs recém-criados
+                document.querySelectorAll('.remove-from-cart-btn').forEach(button => {
+                    button.addEventListener('click', removeFromCart);
+                });
+                document.querySelectorAll('.quantity-input').forEach(input => {
+                    input.addEventListener('change', updateQuantity);
+                });
+            }
+
+            // Atualiza o total do carrinho
+            cartTotalSpan.textContent = `R$ ${total.toFixed(2).replace('.', ',')}`;
+        }
+
+        // Função para simular a finalização do pedido
+        function checkout() {
+            if (cart.length > 0) {
+                // Obtém a forma de pagamento selecionada
+                const selectedPayment = document.querySelector('input[name="payment-method"]:checked').value;
+
+                // Cria a mensagem detalhada do pedido
+                let orderDetails = "Seu pedido:\n\n";
+                cart.forEach(item => {
+                    orderDetails += `${item.name} (x${item.quantity}) - R$ ${(item.price * item.quantity).toFixed(2).replace('.', ',')}\n`;
+                });
+                const total = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
+                const loyaltyPoints = Math.floor(total / 10);
+                orderDetails += `\nTotal: R$ ${total.toFixed(2).replace('.', ',')}`;
+                orderDetails += `\nPontos de Fidelidade Ganhos: ${loyaltyPoints}`;
+                orderDetails += `\n\nForma de Pagamento: ${selectedPayment}`;
+
+                // Exibe a mensagem de finalização em um modal
+                modalMessage.textContent = orderDetails;
+                messageModal.style.display = 'flex';
+
+                // Limpa o carrinho após a "finalização"
+                cart = [];
+                renderCart();
+            }
+        }
+
+        // Adiciona um event listener ao botão de checkout
+        checkoutButton.addEventListener('click', checkout);
+
+        // Adiciona um event listener ao botão de fechar o modal
+        closeModalButton.addEventListener('click', () => {
+            messageModal.style.display = 'none';
+        });
+
+        // Chama a função inicial para renderizar os produtos quando a página carrega
+        window.onload = () => renderProducts(currentCategory);
+    </script>
+</body>
+</html>
